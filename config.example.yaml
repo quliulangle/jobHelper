@@ -1,0 +1,15 @@
+llm:
+  api_key: "your-api-key-here"
+  base_url: "https://api.deepseek.com"
+  model: "deepseek-chat"
+  temperature: 0.7
+  max_tokens: 2000
+
+interview:
+  max_follow_ups: 3
+  difficulty_adjustment: true
+  default_mode: "comprehensive"
+
+storage:
+  experiences_dir: "data/experiences"
+  sessions_dir: "data/sessions"

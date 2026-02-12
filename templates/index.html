@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>面试教练 Interview Coach</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">🎯</span>
+                <h1>面试教练</h1>
+            </div>
+            
+            <!-- 岗位选择 -->
+            <div class="section">
+                <h3>目标岗位</h3>
+                <select id="jobSelect" onchange="loadJob()">
+                    <option value="">选择已保存的岗位...</option>
+                </select>
+                <button class="btn btn-secondary" onclick="showNewJobModal()">+ 新建岗位</button>
+            </div>
+            
+            <div id="jobInfo" class="job-info hidden">
+                <div class="job-company"></div>
+                <div class="job-detail"></div>
+            </div>
+            
+            <!-- 模式选择 -->
+            <div class="section">
+                <h3>面试模式</h3>
+                <div class="mode-buttons">
+                    <button class="mode-btn active" data-mode="comprehensive" onclick="setMode('comprehensive')">
+                        综合追问
+                    </button>
+                    <button class="mode-btn" data-mode="algorithm" onclick="setMode('algorithm')">
+                        算法题
+                    </button>
+                    <button class="mode-btn" data-mode="fundamentals" onclick="setMode('fundamentals')">
+                        八股文
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 功能切换 -->
+            <div class="section">
+                <h3>功能</h3>
+                <div class="function-buttons">
+                    <button class="func-btn active" data-func="interview" onclick="setFunction('interview')">
+                        🎤 模拟面试
+                    </button>
+                    <button class="func-btn" data-func="coach" onclick="setFunction('coach')">
+                        📚 教练答疑
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 操作按钮 -->
+            <div class="section actions">
+                <button class="btn btn-primary" id="startBtn" onclick="startInterview()">开始面试</button>
+                <button class="btn btn-danger hidden" id="endBtn" onclick="endInterview()">结束面试</button>
+            </div>
+        </aside>
+        
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <div class="chat-container" id="chatContainer">
+                <div class="welcome-message">
+                    <h2>👋 欢迎使用面试教练</h2>
+                    <p>选择岗位和模式，点击「开始面试」即可开始模拟面试。</p>
+                    <p>支持 <strong>语音输入</strong>：点击麦克风按钮或按住空格键说话。</p>
+                </div>
+            </div>
+            
+            <!-- 输入区域 -->
+            <div class="input-container">
+                <button class="voice-btn" id="voiceBtn" onmousedown="startVoice()" onmouseup="stopVoice()" ontouchstart="startVoice()" ontouchend="stopVoice()">
+                    <span class="mic-icon">🎤</span>
+                    <span class="voice-text">按住说话</span>
+                </button>
+                <input type="text" id="messageInput" placeholder="输入消息或按住麦克风说话..." onkeypress="handleKeyPress(event)">
+                <button class="send-btn" onclick="sendMessage()">发送</button>
+            </div>
+        </main>
+    </div>
+    
+    <!-- 新建岗位弹窗 -->
+    <div class="modal hidden" id="newJobModal">
+        <div class="modal-content">
+            <h2>新建岗位</h2>
+            <form id="newJobForm" onsubmit="createJob(event)">
+                <div class="form-group">
+                    <label>公司名称 *</label>
+                    <input type="text" name="company" required>
+                </div>
+                <div class="form-group">
+                    <label>部门名称</label>
+                    <input type="text" name="department">
+                </div>
+                <div class="form-group">
+                    <label>岗位级别</label>
+                    <select name="level">
+                        <option value="">请选择</option>
+                        <option value="校招">校招</option>
+                        <option value="社招">社招</option>
+                        <option value="资深">资深</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>面试时间</label>
+                    <input type="date" name="interview_date">
+                </div>
+                <div class="form-group">
+                    <label>JD 内容 *</label>
+                    <textarea name="jd_text" rows="6" required placeholder="粘贴职位描述..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="hideNewJobModal()">取消</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
