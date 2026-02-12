@@ -7,7 +7,7 @@ JD 驱动的对话式面试准备辅助系统。
 ### 1. 安装依赖
 
 ```bash
-cd /Users/cheney/Desktop/trySomething/vb/jobHelper
+cd ./jobHelper
 pip3 install -r requirements.txt
 ```
 
